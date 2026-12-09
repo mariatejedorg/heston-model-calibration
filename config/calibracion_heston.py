@@ -1,31 +1,28 @@
-"""Parameters of Heston Model Calibration.
-
-Everything a person may want to change without touching the logic lives here, each with a
-comment saying what it does. The Quant Workbench reads these comments to build its
-configuration form, so keep one comment block above every constant.
+"""Parámetros de la calibración de Heston. El subyacente, el tipo libre de riesgo y los filtros
+de la cadena de opciones no se configuran aquí: los fija el proyecto 6, que este proyecto
+reutiliza tal cual para calibrar exactamente a la misma superficie que allí se construye.
 """
 
-# Seed of the random number generator: the same seed gives the same simulation on every run,
-# which is what makes the results reproducible (and defensible).
-SEED = 42
+# Vencimiento más corto que entra en la calibración, en días naturales. Por debajo de dos
+# semanas los precios están dominados por el spread bid-ask y por saltos que Heston (sin
+# saltos) no puede explicar.
+MIN_DAYS_TO_EXPIRY = 14
 
-# Price at the start of every simulated path.
-INITIAL_PRICE = 100.0
+# Vencimiento más largo que entra en la calibración, en días naturales.
+MAX_DAYS_TO_EXPIRY = 400
 
-# Expected annual return of the asset (0.08 = 8 % a year).
-DRIFT = 0.08
+# Número de vencimientos usados como máximo (los mejor poblados dentro del rango anterior).
+MAX_EXPIRIES = 8
 
-# Annual volatility: the standard deviation of yearly returns (0.20 = 20 %).
-VOLATILITY = 0.20
+# Puntos de partida de la búsqueda global antes del refinamiento local.
+N_STARTS = 8
 
-# Number of trading days simulated (252 is one market year).
-N_STEPS = 252
+# Semilla de la secuencia de Sobol de puntos de partida.
+SEED = 0
 
-# Number of independent price paths. More paths give a smoother estimate and a slower run.
-N_PATHS = 500
+# Número de vencimientos que se dibujan en la comparación de sonrisas del dashboard.
+SMILES_TO_PLOT = 4
 
-# Trading days in a year, used to turn annual figures into daily ones and back.
-TRADING_DAYS_PER_YEAR = 252
-
-# Annual risk-free rate used by the Sharpe ratio.
-RISK_FREE_RATE = 0.0
+# Validación Monte Carlo del precio por Fourier con los parámetros calibrados.
+MC_PATHS = 200000
+MC_STEPS = 200
