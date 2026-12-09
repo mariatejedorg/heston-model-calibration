@@ -1,0 +1,32 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      # Este proyecto carga módulos del proyecto 6 por ruta (../proyecto-6-.../src), así
+      # que se descargan los dos repositorios uno al lado del otro, como en el portfolio local.
+      - uses: actions/checkout@v4
+        with:
+          path: proyecto-17-calibracion-heston
+      - uses: actions/checkout@v4
+        with:
+          repository: mariatejedorg/options-pricing-implied-volatility-surface
+          path: proyecto-6-opciones-volatilidad-implicita
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: proyecto-17-calibracion-heston/requirements*.txt
+      - run: python -m pip install -r requirements.txt -r requirements-dev.txt
+        working-directory: proyecto-17-calibracion-heston
+      - run: python -m pytest
+        working-directory: proyecto-17-calibracion-heston

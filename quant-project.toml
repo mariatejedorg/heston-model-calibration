@@ -4,7 +4,8 @@ title = "Heston Model Calibration"
 category = "Derivatives"
 order = 170
 description = "Prices options under the Heston stochastic-volatility model by Fourier inversion, checks it against Black-Scholes and Monte Carlo, and calibrates it to the real implied-volatility smile of Project 6."
-tags = ["monte-carlo"]
+tags = ["monte-carlo", "cross-project"]
+depends_on = ["options-pricing-implied-volatility-surface"]
 
 [outputs]
 dashboard = "outputs/dashboard.html"
@@ -15,16 +16,21 @@ symbols = []
 
 # What the run prints, so the workbench can chart it over time (see `qw doctor`, History tab).
 [[metrics]]
-name = "expected_price"
-pattern = 'Expected final price:\s*(-?[\d.]+)'
+name = "heston_rmse_vol_points"
+pattern = 'Heston RMSE:\s*(-?[\d.]+) vol points'
 kind = "float"
 
 [[metrics]]
-name = "sharpe"
-pattern = 'Sharpe ratio \(median path\):\s*(-?[\d.]+)'
+name = "flat_rmse_vol_points"
+pattern = 'Flat volatility RMSE:\s*(-?[\d.]+) vol points'
 kind = "float"
 
 [[metrics]]
-name = "max_drawdown"
-pattern = 'Maximum drawdown \(median path\):\s*(-?[\d.]+)%'
-kind = "percent"
+name = "rho"
+pattern = 'rho=(-?[\d.]+)'
+kind = "float"
+
+[[metrics]]
+name = "kappa"
+pattern = 'kappa=(-?[\d.]+)'
+kind = "float"
