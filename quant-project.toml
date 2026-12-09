@@ -1,0 +1,30 @@
+schema_version = 1
+slug = "calibracion-heston"
+title = "Heston Model Calibration"
+category = "Derivatives"
+order = 170
+description = "Prices options under the Heston stochastic-volatility model by Fourier inversion, checks it against Black-Scholes and Monte Carlo, and calibrates it to the real implied-volatility smile of Project 6."
+tags = ["monte-carlo"]
+
+[outputs]
+dashboard = "outputs/dashboard.html"
+
+[[config_targets]]
+file = "config/calibracion_heston.py"
+symbols = []
+
+# What the run prints, so the workbench can chart it over time (see `qw doctor`, History tab).
+[[metrics]]
+name = "expected_price"
+pattern = 'Expected final price:\s*(-?[\d.]+)'
+kind = "float"
+
+[[metrics]]
+name = "sharpe"
+pattern = 'Sharpe ratio \(median path\):\s*(-?[\d.]+)'
+kind = "float"
+
+[[metrics]]
+name = "max_drawdown"
+pattern = 'Maximum drawdown \(median path\):\s*(-?[\d.]+)%'
+kind = "percent"
