@@ -14,14 +14,14 @@ jobs:
     steps:
       # Este proyecto carga módulos del proyecto 6 por ruta (../proyecto-6-.../src), así
       # que se descargan los dos repositorios uno al lado del otro, como en el portfolio local.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           path: proyecto-17-calibracion-heston
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: mariatejedorg/options-pricing-implied-volatility-surface
           path: proyecto-6-opciones-volatilidad-implicita
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
           cache: pip
